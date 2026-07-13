@@ -1,0 +1,14 @@
+2026-07-13 14:00:01 INFO [App] Starting initialization...
+2026-07-13 14:00:02 INFO [DB] Connected to database successfully.
+2026-07-13 14:00:05 WARN [Auth] Failed login attempt from 192.168.1.5
+2026-07-13 14:00:10 INFO [Worker] Started processing job #5092
+2026-07-13 14:00:12 ERROR [DB] Connection lost! (TimeoutError: server took too long to respond)
+2026-07-13 14:00:12 FATAL [Worker] Job #5092 failed unexpectedly: DB Connection lost
+Traceback (most recent call last):
+  File "worker.py", line 42, in process_job
+    db.query("UPDATE jobs SET status='done' WHERE id=5092")
+  File "db.py", line 18, in query
+    raise TimeoutError("server took too long to respond")
+TimeoutError: server took too long to respond
+2026-07-13 14:00:15 INFO [App] Attempting graceful shutdown...
+2026-07-13 14:00:16 INFO [App] Shutdown complete.
